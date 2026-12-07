@@ -1,31 +1,31 @@
-# أذكاري — Adkar
+# Adkar — أذكاري
 
-Application web statique en arabe pour accompagner la lecture des adhkâr du matin et du soir, ainsi que le tasbih au quotidien.
+A static Arabic web app for reading morning and evening adhkar and keeping count with a daily tasbih.
 
-> **Accéder à l’application : [joealaoui.github.io/adkar](https://joealaoui.github.io/adkar/)**
+> **Open the app: [joealaoui.github.io/adkar](https://joealaoui.github.io/adkar/)**
 
-L’interface est en arabe et s’affiche de droite à gauche. Aucun compte ni service serveur n’est nécessaire : l’application fonctionne dans le navigateur et enregistre la progression localement.
+The interface is in Arabic and laid out right to left. No account or backend service is required; the app runs in the browser and saves progress locally.
 
-## Fonctionnalités
+## Features
 
-- **Adhkâr du matin et du soir** : lecture guidée avec un compteur pour chaque invocation, le nombre de répétitions indiqué et le passage automatique à la suivante lorsqu’elle est terminée.
-- **Index de la séance** : consulter la liste des invocations, revenir à l’une d’elles ou recommencer la séance.
-- **Tasbih (مسبحة)** : choisir une formule, compter les répétitions et suivre les séries de 33 ainsi que le total du jour.
-- **Suivi de la progression** : voir l’avancement des adhkâr et un aperçu des sept derniers jours depuis l’accueil.
-- **Lecture personnalisable** : ajuster la taille du texte pendant une séance.
-- **Navigation au clavier et au geste** : utiliser les flèches du clavier ou balayer le texte pour changer d’invocation; appuyer sur Espace ou Entrée pour compter.
+- **Morning and evening adhkar:** A guided reader with a counter for each invocation, its indicated repetition count, and automatic advancement when the count is complete.
+- **Session index:** Browse the invocations, return to one, or restart the session.
+- **Tasbih (مسبحة):** Choose a phrase, count repetitions, and track rounds of 33 and the daily total.
+- **Progress overview:** See adhkar completion and a summary of the last seven days on the home screen.
+- **Adjustable reading size:** Change the text size during a session.
+- **Keyboard and touch navigation:** Use the arrow keys or swipe the text to move between invocations; press Space or Enter to count.
 
-La progression et les préférences sont conservées dans le stockage local du navigateur (`localStorage`). Les compteurs quotidiens sont remis à zéro au changement de jour.
+Progress and preferences are stored in the browser’s local storage (`localStorage`). Daily counters reset when the date changes.
 
-## Lancer le projet en local
+## Run locally
 
-### Prérequis
+### Requirements
 
-- Un navigateur récent avec JavaScript activé.
-- Python 3 pour utiliser le serveur local ci-dessous.
-- Git uniquement si vous souhaitez cloner le dépôt.
+- A modern browser with JavaScript enabled.
+- Python 3 for the local server shown below.
+- Git only if you want to clone the repository.
 
-Aucun paquet ni étape de compilation n’est requis. Depuis le dossier du projet, lancez le serveur statique :
+There are no packages to install or build steps. Clone the repository and start the static server from the project directory:
 
 ```sh
 git clone https://github.com/JoeAlaoui/adkar.git
@@ -33,26 +33,26 @@ cd adkar
 python -m http.server 8000
 ```
 
-Ouvrez ensuite [http://localhost:8000](http://localhost:8000). Si le projet est déjà présent sur votre ordinateur, exécutez seulement la dernière commande depuis son dossier.
+Then open [http://localhost:8000](http://localhost:8000). If you already have the project locally, run only the last command from its directory.
 
-## Déploiement
+## Deployment
 
-Le site est publié avec **GitHub Pages** à partir de la branche `main`, à la racine du dépôt. La publication actuelle est accessible ici :
+The site is published with **GitHub Pages** from the root of the `main` branch. The live app is available at:
 
 **[https://joealaoui.github.io/adkar/](https://joealaoui.github.io/adkar/)**
 
-Le projet étant un site statique, aucune commande de build ou configuration supplémentaire n’est nécessaire.
+Because this is a static site, no build command or additional configuration is needed.
 
-## Organisation des fichiers
+## Project structure
 
 ```text
 .
-├── index.html       # Point d’entrée de l’application
+├── index.html       # App entry point
 ├── css/
-│   ├── style.css    # Mise en page et styles
-│   └── fonts.css    # Déclarations des polices
-├── fonts/           # Fichiers de polices locaux
+│   ├── style.css    # Layout and styles
+│   └── fonts.css    # Font declarations
+├── fonts/           # Local font files
 └── js/
-    ├── app.js       # Interface, navigation et progression
-    └── data.js      # Contenu des adhkâr et formules du tasbih
+    ├── app.js       # Interface, navigation, and progress
+    └── data.js      # Adhkar content and tasbih phrases
 ```
